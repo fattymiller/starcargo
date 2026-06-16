@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚀 StarCargo — Space Delivery Tycoon</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🚀</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== LOGIN ===== -->
+  <div id="login" class="overlay">
+    <div class="login-box panel">
+      <h1>🚀 StarCargo</h1>
+      <p class="tagline">Run a delivery company across the Tycho system!</p>
+      <p>Name your captain and grab the keys to your <b>Starter</b> ship.</p>
+      <input id="captainName" maxlength="24" placeholder="Captain name..." />
+      <button id="startBtn" class="btn btn-big">🚀 Launch Career</button>
+      <p class="small">Already playing on this machine? We'll remember your token.</p>
+      <p id="loginErr" class="error"></p>
+    </div>
+  </div>
+
+  <!-- ===== TRAVEL ANIMATION ===== -->
+  <div id="travelScreen" class="overlay hidden">
+    <canvas id="starfield"></canvas>
+    <div class="travel-hud">
+      <h2 id="travelTitle">In transit…</h2>
+      <div class="bar big"><div id="travelProgress" class="bar-fill" style="width:0%"></div></div>
+      <p id="travelSub"></p>
+    </div>
+    <div id="travelLog" class="travel-log hidden panel"></div>
+  </div>
+
+  <!-- ===== MAIN GAME ===== -->
+  <div id="game" class="hidden">
+
+    <!-- Top status bar -->
+    <header id="topbar">
+      <div class="brand">🚀 StarCargo</div>
+      <div class="stat-chips" id="statChips"><!-- filled by JS --></div>
+    </header>
+
+    <!-- Event ticker -->
+    <div id="ticker" class="ticker"><span id="tickerText">📡 Tuning the system news…</span></div>
+
+    <!-- Tab navigation -->
+    <nav id="tabs">
+      <button class="tab active" data-tab="bridge">🪐 Bridge</button>
+      <button class="tab" data-tab="market">🛒 Market</button>
+      <button class="tab" data-tab="travel">🚀 Travel</button>
+      <button class="tab" data-tab="shipyard">🔧 Shipyard</button>
+      <button class="tab" data-tab="contracts">📦 Contracts</button>
+      <button class="tab" data-tab="marketing">📣 Marketing</button>
+      <button class="tab" data-tab="bank">🏦 Bank</button>
+      <button class="tab" data-tab="board">🏆 Board</button>
+    </nav>
+
+    <!-- Tab panels -->
+    <main id="content">
+      <section class="tab-panel" data-panel="bridge"></section>
+      <section class="tab-panel hidden" data-panel="market"></section>
+      <section class="tab-panel hidden" data-panel="travel"></section>
+      <section class="tab-panel hidden" data-panel="shipyard"></section>
+      <section class="tab-panel hidden" data-panel="contracts"></section>
+      <section class="tab-panel hidden" data-panel="marketing"></section>
+      <section class="tab-panel hidden" data-panel="bank"></section>
+      <section class="tab-panel hidden" data-panel="board"></section>
+    </main>
+
+    <footer id="footer">
+      <span id="toast" class="toast"></span>
+      <span class="footer-right">API token: <code id="tokenPeek">—</code> · <a href="/api/info" target="_blank">bot docs</a></span>
+    </footer>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
